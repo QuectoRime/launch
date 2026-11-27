@@ -5,6 +5,14 @@
 #include <type_traits>
 
 namespace launch {
+	class escseq_manip;
+}
+
+namespace std {
+	string to_string(::launch::escseq_manip manip);
+}
+
+namespace launch {
 	class escseq_manip {
 	private:
 		std::string seq;
@@ -13,16 +21,18 @@ namespace launch {
 		explicit escseq_manip(std::string _seq) : seq(_seq) {}
 
 		friend std::ostream& operator<<(std::ostream& out, const escseq_manip& manip);
+
+		friend std::string std::to_string(escseq_manip manip);
 	};
 
 	inline const escseq_manip reset_cursor("\033[H");
 	inline const escseq_manip show_cursor("\033[?25h");
 	inline const escseq_manip hide_cursor("\033[?25l");
-	inline const escseq_manip clear_front("\033[0J");
-	inline const escseq_manip clear_back("\033[1J");
+	inline const escseq_manip clear_after("\033[0J");
+	inline const escseq_manip clear_behind("\033[1J");
 	inline const escseq_manip clear_screen("\033[2J");
-	inline const escseq_manip erase_front("\033[0K");
-	inline const escseq_manip erase_back("\033[1K");
+	inline const escseq_manip erase_after("\033[0K");
+	inline const escseq_manip erase_behind("\033[1K");
 	inline const escseq_manip erase_line("\033[2K");
 	inline const escseq_manip bold("\033[1m");
 	inline const escseq_manip dim("\033[2m");
@@ -46,13 +56,13 @@ namespace launch {
 	escseq_manip background_color(unsigned char r, unsigned char g, unsigned char b);
 
 	enum class escseq_style : unsigned char {
-		bold = 0b00000001,
-		dim = 0b00000010,
-		italic = 0b00000100,
-		underline = 0b00001000,
-		blink = 0b00010000,
-		inverse = 0b00100000,
-		hidden = 0b01000000,
+		bold          = 0b00000001,
+		dim           = 0b00000010,
+		italic        = 0b00000100,
+		underline     = 0b00001000,
+		blink         = 0b00010000,
+		inverse       = 0b00100000,
+		hidden        = 0b01000000,
 		strikethrough = 0b10000000
 	};
 

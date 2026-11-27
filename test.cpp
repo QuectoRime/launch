@@ -1,4 +1,9 @@
+#include <chrono>
+#include <filesystem>
 #include <fstream>
+#include <iostream>
+#include <stdexcept>
+#include <vector>
 
 #include "include/launch.h"
 
@@ -12,6 +17,7 @@ R"(   \ \_______\ \__\ \__\ \_______\ \__\\ \__\ \_______\ \__\ \__\)""\n"
 R"(    \|_______|\|__|\|__|\|_______|\|__| \|__|\|_______|\|__|\|__|)";
 
 long long hedgehog_test0() {
+	l::fmtlog_both("Test 0 for <hedgehog> starts\n", l::log_level::info);
 	l::hedgehog cont;
 	for (int i = 0; i < 256; ++i) {
 		cont.push_back(i);
@@ -25,10 +31,13 @@ long long hedgehog_test0() {
 	watch.start();
 	l::fmtout(fmt, cont, l::nullout);
 	watch.stop();
-	return watch.get_dur().microseconds();
+	const long long time_elapsed = watch.get_dur().microseconds();
+	l::fmtlog_both("Test 0 for <hedgehog> ends after {} us\n", l::log_level::info, { time_elapsed });
+	return time_elapsed;
 }
 
 long long hedgehog_test1() {
+	l::fmtlog_both("Test 1 for <hedgehog> starts\n", l::log_level::info);
 	l::hedgehog cont;
 	for (int i = 0; i < 256; ++i) {
 		cont.push_back(0);
@@ -43,10 +52,13 @@ long long hedgehog_test1() {
 		cont[i] += i / 4;
 	}
 	watch.stop();
-	return watch.get_dur().microseconds();
+	const long long time_elapsed = watch.get_dur().microseconds();
+	l::fmtlog_both("Test 1 for <hedgehog> ends after {} us\n", l::log_level::info, { time_elapsed });
+	return time_elapsed;
 }
 
 void hedgehog_test2() {
+	l::fmtlog_both("Test 2 for <hedgehog> starts\n", l::log_level::info);
 	l::hedgehog cont = { 42, 3.14, std::string("Hello World!") };
 	l::fmtout("int: {}, double: {}, std::string: {}\n", cont);
 	for (l::hedgehog_elemproxy& elem : cont) {
@@ -58,10 +70,23 @@ void hedgehog_test2() {
 		}
 	}
 	l::fmtout("int: {}, double: {}, std::string: {}\n", cont);
+	l::fmtlog_both("Test 2 for <hedgehog> ends\n", l::log_level::info);
 }
 
 int main(int argc, char* argv[]) {
 	try {
+		const std::chrono::year_month_day ymd(std::chrono::floor<std::chrono::days>(
+			std::chrono::zoned_time(std::chrono::current_zone(), std::chrono::system_clock::now()).get_local_time()
+		));
+		const std::string log_plain_filename = l::fmtstr("logs/{}_plain.log", { ymd });
+		const std::string log_rich_filename = l::fmtstr("logs/{}_rich.log", { ymd });
+		std::filesystem::create_directory("logs");
+		std::ofstream log_plain_wfile(log_plain_filename, std::ios::app);
+		std::ofstream log_rich_wfile(log_rich_filename, std::ios::app);
+		l::default_log_plain = log_plain_wfile;
+		l::default_log_rich = log_rich_wfile;
+		l::fmtlog_both("Hello from LAUNCH!\n", l::log_level::info);
+		l::fmtlog_both("Parsing command line arguments...\n", l::log_level::info);
 		l::clap parser(argc, argv, {
 			{ "e", "escseq" },
 			{ "h", "hedgehog" },
@@ -70,19 +95,21 @@ int main(int argc, char* argv[]) {
 			{ "a", "arithing" },
 			{ "f", "exfmtio" },
 			{ "g", "genev" }
-			});
+		});
 		std::cout << std::boolalpha;
 		std::cin >> std::boolalpha;
-		std::ifstream file("splashes.txt");
+		l::fmtlog_both("Loading splashes...\n", l::log_level::info);
+		std::ifstream splashes_file("splashes.txt");
 		std::vector<std::string> splashes;
-		if (file.is_open()) {
+		if (splashes_file.is_open()) {
 			std::string line;
-			while (std::getline(file, line)) {
+			while (std::getline(splashes_file, line)) {
 				splashes.push_back(line);
 			}
 		}
-		file.close();
+		splashes_file.close();
 		if (!splashes.size()) {
+			l::fmtlog_both("Failed to load splashes\n", l::log_level::warn);
 			splashes.push_back("Unable to load splashes!");
 		}
 		l::randgen_int<size_t> rand(0, splashes.size() - 1);
@@ -97,13 +124,15 @@ int main(int argc, char* argv[]) {
 			l::rendl_fast
 		});
 		size_t cnt = 0;
+		l::fmtlog_both("Test program starts\n", l::log_level::info);
 		l::fmtout("=== START OF PROGRAM ===\n");
 		if (parser.get_flag("escseq") || parser.get_flag("all")) {
+			l::fmtlog_both("Test for <escseq> starts\n", l::log_level::info);
 			++cnt;
 			l::fmtout("=== START OF TEST - ESCSEQ ===\n");
 			l::fmtout("[]Hyperlink\n", {
 				l::gen_style(l::escseq_style::italic | l::escseq_style::underline),
-				l::foreground_color(0, 0, 255),
+				l::foreground_color(0,   0,   255),
 				l::background_color(255, 255, 255)
 			});
 			l::fmtout("[Hyperlink (clicked)]", {
@@ -113,23 +142,27 @@ int main(int argc, char* argv[]) {
 			l::fmtout("{0}int {1}var {2}= {3}42{2}; {4}// This is the palette of One Dark Pro{5}", {
 				l::foreground_color(198, 120, 221),
 				l::foreground_color(224, 108, 117),
-				l::foreground_color(97, 175, 239),
+				l::foreground_color(97,  175, 239),
 				l::foreground_color(209, 154, 102),
 				l::foreground_color(127, 132, 142),
 				l::rendl_fast
 			});
 			l::fmtout("=== END OF TEST - ESCSEQ ===\n");
+			l::fmtlog_both("Test for <escseq> ends\n", l::log_level::info);
 		}
 		if (parser.get_flag("hedgehog") || parser.get_flag("all")) {
+			l::fmtlog_both("Test for <hedgehog> starts\n", l::log_level::info);
 			++cnt;
 			l::fmtout("=== START OF TEST - HEDGEHOG ===\n");
-			l::fmtout("Test 1, printing 1024 elements: {} us\n", { hedgehog_test0() });
-			l::fmtout("Test 2, calculating 1024 times: {} us\n", { hedgehog_test1() });
+			l::fmtout("Test 1, printing 1,024 elements: {} us\n", { hedgehog_test0() });
+			l::fmtout("Test 2, performing 1,024 calculations: {} us\n", { hedgehog_test1() });
 			l::fmtout("Test 3:\n");
 			hedgehog_test2();
 			l::fmtout("=== END OF TEST - HEDGEHOG ===\n");
+			l::fmtlog_both("Test for <hedgehog> ends\n", l::log_level::info);
 		}
 		if (parser.get_flag("goodmath") || parser.get_flag("all")) {
+			l::fmtlog_both("Test for <goodmath> starts\n", l::log_level::info);
 			++cnt;
 			l::fmtout("=== START OF TEST - GOODMATH ===\n");
 			double deg;
@@ -137,17 +170,18 @@ int main(int argc, char* argv[]) {
 			l::fmtin(deg);
 			const double
 				rad = l::dtor(deg),
-				cos_ = l::cos(rad),
-				sin_ = l::sin(rad);
+				sin = l::sin(rad),
+				cos = l::cos(rad);
 			l::fmtout(
-				"If O is at (0, 0), A is at (1, 0), both OA and OP are 1, "
-				"and angle AOP is {} degrees, then P is at ({}, {}).\n"
-				"By the way, this should be 1: {}.\n",
-				{ deg, cos_, sin_, l::pow(cos_, 2) + l::pow(sin_, 2) }
+				"The sine & cosine values of {0} deg: {1}, {2};\n"
+				"sin({0} deg)^2 + cos({0} deg) = {3} (expected to be 1).\n",
+				{ deg, sin, cos, l::pow(sin, 2) + l::pow(cos, 2) }
 			);
 			l::fmtout("=== END OF TEST - GOODMATH ===\n");
+			l::fmtlog_both("Test for <goodmath> ends\n", l::log_level::info);
 		}
 		if (parser.get_flag("goodstr") || parser.get_flag("all")) {
+			l::fmtlog_both("Test for <goodstr> starts\n", l::log_level::info);
 			++cnt;
 			l::fmtout("=== START OF TEST - GOODSTR ===\n");
 			std::string str0, str1, str2;
@@ -160,8 +194,10 @@ int main(int argc, char* argv[]) {
 				{ str1, str0, str2, l::replace(str0, str1, str2) }
 			);
 			l::fmtout("=== END OF TEST - GOODSTR ===\n");
+			l::fmtlog_both("Test for <goodstr> ends\n", l::log_level::info);
 		}
 		if (parser.get_flag("arithing") || parser.get_flag("all")) {
+			l::fmtlog_both("Test for <arithing> starts\n", l::log_level::info);
 			++cnt;
 			l::fmtout("=== START OF TEST - ARITHING ===\n");
 			l::arrat lhs, rhs, res;
@@ -194,8 +230,10 @@ int main(int argc, char* argv[]) {
 				l::fmtout("{} {} {} = {} = {}\n", { lhs, op, rhs, res, l::to_decimal(res) });
 			}
 			l::fmtout("=== END OF TEST - ARITHING ===\n");
+			l::fmtlog_both("Test for <arithing> ends\n", l::log_level::info);
 		}
 		if (parser.get_flag("exfmtio") || parser.get_flag("all")) {
+			l::fmtlog_both("Test for <exfmtio> starts\n", l::log_level::info);
 			++cnt;
 			l::fmtout("=== START OF TEST - EXFMTIO ===\n");
 			size_t cnt;
@@ -212,8 +250,10 @@ int main(int argc, char* argv[]) {
 			}
 			l::fmtout(fmt, cont);
 			l::fmtout("=== END OF TEST - EXFMTIO ===\n");
+			l::fmtlog_both("Test for <exfmtio> ends\n", l::log_level::info);
 		}
 		if (parser.get_flag("genev") || parser.get_flag("all")) {
+			l::fmtlog_both("Test for <genev> starts\n", l::log_level::info);
 			++cnt;
 			l::fmtout("=== START OF TEST - GENEV ===\n");
 			l::genev mass, accel;
@@ -223,9 +263,12 @@ int main(int argc, char* argv[]) {
 			l::fmtin(accel);
 			l::fmtout("F = ma = {} * {} = {}\n", { mass, accel, mass * accel });
 			l::fmtout("=== END OF TEST - GENEV ===\n");
+			l::fmtlog_both("Test for <genev> ends\n", l::log_level::info);
 		}
 		l::fmtout("=== END OF PROGRAM - {} TEST(S) EXECUTED ===\n", { cnt });
+		l::fmtlog_both("Test program ends with {} test(s) executed\n", l::log_level::info, { cnt });
 		if (!cnt) {
+			l::fmtlog_both("No test executed\n", l::log_level::warn);
 			l::fmtout(
 				"\nOh, it seems like that none of our wonderful tests have been executed!\n"
 				"Please consider running this program with one or more options.\n"
@@ -240,9 +283,25 @@ int main(int argc, char* argv[]) {
 				"--all\n"
 			);
 		}
+		l::fmtlog_both("Goodbye from LAUNCH!\n", l::log_level::info);
+		log_plain_wfile.close();
+		log_rich_wfile.close();
+		if (parser.get_flag("log")) {
+			l::fmtout("\n=== vvv LOG CONTENT vvv ===\n");
+			std::ifstream log_rich_rfile(log_rich_filename);
+			if (log_rich_rfile.is_open()) {
+				const std::string content((std::istreambuf_iterator(log_rich_rfile)), std::istreambuf_iterator<char>());
+				l::fmtout_raw(content);
+			}
+			else {
+				l::fmtout("(None)\n");
+			}
+			log_rich_rfile.close();
+			l::fmtout("=== ^^^ LOG CONTENT ^^^ ===\n");
+		}
 	}
 	catch (const std::exception& e) {
-		std::cerr << "ERROR: " << e.what() << "\n";
+		std::cerr << "\nERROR: " << e.what() << "\n";
 		std::cerr << "Program exited abnormally.\n";
 		return -1;
 	}

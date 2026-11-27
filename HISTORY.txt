@@ -26,71 +26,83 @@ N/A | c26c7cb | Initial commit
 - Tests
 ===
 1.1.1 | b19529d | New module: <escseq>
-[v] Everything normal
+[o] Something's not doing well
+- A few incorrect escape sequences
 [+] Available assets...
 - Tests
 ===
 1.1.2 | 93eb7a3 | New module: <clap>
-[v] Everything normal
+[o] Something's not doing well
+- A few incorrect escape sequences
 [+] Available assets...
 - Tests
 ===
 1.1.3 | 39abd44 | New module: <chroyes>
-[v] Everything normal
+[o] Something's not doing well
+- A few incorrect escape sequences
 [+] Available assets...
 - Tests
 ===
 1.1.4 | 6e9bcaf | Added module control
-[o] Everything basically normal
+[o] Something's not doing well
+- A few incorrect escape sequences
 - Broken module control
 [+] Available assets...
 - Tests
 ===
 1.2.0 | 0a34426 | Renamed methods in hedgehog in order to match with STL
-[o] Everything basically normal
+[o] Something's not doing well
+- A few incorrect escape sequences
 - Broken module control
 [+] Available assets...
 - Tests
 ===
 1.2.1 | b80f2ac | Several functional enhancements on <goodstr> and <chroyes>
-[o] Everything basically normal
+[o] Something's not doing well
+- A few incorrect escape sequences
 - Broken module control
 [+] Available assets...
 - Tests
 ===
 1.2.2 | d539c20 | New features: arint in <goodmath> and nullstream in <fmtio>
-[o] Everything basically normal
+[o] Something's not doing well
+- A few incorrect escape sequences
 - Broken module control
 [+] Available assets...
 - Tests
 ===
 1.2.3 | b232cf1 | New module: <caref>; several module controls
-[o] Everything basically normal
+[o] Something's not doing well
+- A few incorrect escape sequences
 - Deprecated module: <caref>
 - Broken module control
 [+] Available assets...
 - Tests
 ===
 1.2.4 | 2909c2f | README.md, CONTRIBUTING.md, CMakeLists.txt
-[o] Everything basically normal
+[o] Something's not doing well
+- A few incorrect escape sequences
 - Broken module control
 [+] Available assets...
 - Tests, CMake
 ===
 1.2.5 | 8da9925 | Updated README.md and CONTRIBUTING.md
-[o] Everything basically normal
+[o] Something's not doing well
+- A few incorrect escape sequences
 - Broken module control
 [+] Available assets...
 - Tests, CMake
 ===
 1.2.6 | 3300c8d | Simplified comparison operators of hedgehog_iterator and hedgehog_const_iterator
-[o] Everything basically normal
+[o] Something's not doing well
+- A few incorrect escape sequences
 - Broken module control
 [+] Available assets...
 - Tests, CMake
 ===
 1.3.0 | f380704 | Refactored arint
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken arint
 - Broken module control
 [+] Available assets...
@@ -98,6 +110,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.4.0 | 8373895 | New module: <lidevec> (beta); fixed known bugs; removed seriously glitched features
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Deprecated module: <lidevec>
 - Broken arint
 - Broken module control
@@ -106,6 +119,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.4.1 | deca730 | Updated README
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken arint
 - Broken module control
 [+] Available assets...
@@ -113,6 +127,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.4.2 | c0db4c9 | Optimized lidevec and added a few features
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken arint
 - Broken module control
 [+] Available assets...
@@ -120,6 +135,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.4.3 | 5339bca | Refined lidevec
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken arint
 - Broken module control
 [+] Available assets...
@@ -127,6 +143,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.5.0 | 515952a | Second refinement on <lidevec> and <hedgehog>; refactored <chroyes>
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken arint
 - Broken module control
 [+] Available assets...
@@ -134,6 +151,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.5.1 | 942c9c4 | Updated README
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken arint
 - Broken module control
 [+] Available assets...
@@ -141,6 +159,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.5.2 | 789e84d | Updated README.md and CONTRIBUTING.md
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken arint
 - Broken module control
 [+] Available assets...
@@ -148,6 +167,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.6.0 | fb99ca0 | Refactored <goodstr>; refined <hedgehog>; unified code style; others
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken arint
 - Broken module control
 [+] Available assets...
@@ -155,6 +175,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.6.1 | 6adf1a8 | Overall cleanup
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken arint
 - Broken module control
 [+] Available assets...
@@ -162,6 +183,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.7.0 | ddafa46 | Refactored arint; miscellaneous renaming
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken comparisons, post-increment and post-decrement of arint
 - Broken module control
 [+] Available assets...
@@ -169,6 +191,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.7.1 | 50f1b1a | Fixed known bugs (2 in total); refined operator>> of arint
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken comparisons, post-increment and post-decrement arint
 - Broken module control
 [+] Available assets...
@@ -176,6 +199,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.8.0 | d9665de | Added LEISURE
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken comparisons, post-increment and post-decrement arint
 - Broken module control
 [+] Available assets...
@@ -183,6 +207,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.8.1 | a65e4f9 | New module: <goodrand>
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken comparisons, post-increment and post-decrement of arint
 - Broken module control
@@ -191,6 +216,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.8.2 | f478cfa | Updated README.md and CONTRIBUTING.md
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken comparisons, post-increment and post-decrement of arint
 - Broken module control
@@ -199,6 +225,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.8.3 | 9e1d1e6 | Overall cleanup #2
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken comparisons, post-increment and post-decrement of arint
 - Broken module control
@@ -207,6 +234,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.8.4 | 5b73612 | Refined "what" strings
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken comparisons, post-increment and post-decrement of arint
 - Broken module control
@@ -215,6 +243,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.8.5 | f58d468 | Added arreal
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken comparisons, post-increment and post-decrement of arint
 - Some edge cases not properly handled
@@ -224,6 +253,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.8.6 | b1dcee5 | Specialized std::numeric_limits for arreal; updated README; fixed known bugs
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken comparisons, post-increment and post-decrement of arint
 - Some edge cases not properly handled
@@ -233,6 +263,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.8.7 | bf64226 | Updated README.md and CONTRIBUTING.md
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken comparisons, post-increment and post-decrement of arint
 - Some edge cases not properly handled
@@ -242,6 +273,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.9.0 | 0ca849d | Simplified <hedgehog>; refactored <goodstr>; overall cleanup
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken comparisons, post-increment and post-decrement of arint
 - Some edge cases not properly handled
@@ -251,6 +283,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.9.1 | d27ab2f | Fixed config system
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken comparisons, post-increment and post-decrement of arint
 - Some edge cases not properly handled
@@ -259,6 +292,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.9.2 | d31c1ad | Enhanced <hedgehog>; fixed known bugs
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken comparisons, post-increment and post-decrement of arint
 - Some edge cases not properly handled
@@ -267,6 +301,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.10.0 | bc2c790 | Removed <caref> and <lidevec>; separated <arithing> from <goodmath>
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Removed two modules
 - Broken <goodrand>
 - Broken comparisons, post-increment and post-decrement of arint
@@ -276,6 +311,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.10.1 | 020b955 | Fixed known bugs
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken comparisons, post-increment and post-decrement of arint
 - Some edge cases not properly handled
@@ -284,6 +320,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.11.0 | 5b8554b | Renamed concepts
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken comparisons, post-increment and post-decrement of arint
 - Some edge cases not properly handled
@@ -292,6 +329,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.11.1 | c3998b3 | Updated README.md and CONTRIBUTING.md
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken comparisons, post-increment and post-decrement of arint
 - Some edge cases not properly handled
@@ -300,6 +338,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.11.2 | 8f89baf | Overall cleanup #3
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken comparisons, post-increment and post-decrement of arint
 - Some edge cases not properly handled
@@ -308,6 +347,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.11.3 | 2641307 | Added arreal::operator%; fixed known bugs
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken post-increment and post-decrement of arint
 - Some edge cases not properly handled
@@ -316,6 +356,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.11.4 | 4cd7d00 | Added arreal::to_decimal; added one constant
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken post-increment and post-decrement of arint
 - Some edge cases not properly handled
@@ -324,6 +365,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.12.0 | ff06a0f | Separated <exfmtio> from <fmtio_nullstream> and added a few features
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken post-increment and post-decrement of arint
 - Some edge cases not properly handled
@@ -332,6 +374,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.12.1 | 82f4ba2 | Updated CMakeLists.txt
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken post-increment and post-decrement of arint
 - Some edge cases not properly handled
@@ -340,6 +383,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.12.2 | c99c969 | Overall cleanup #4; added HISTORY.txt
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken post-increment and post-decrement of arint
 - Some edge cases not properly handled
@@ -348,6 +392,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.12.3 | ad41129 | Fixed known bugs
 [o] Something's not doing well
+- A few incorrect escape sequences
 - This version cannot be successfully compiled due to a mistake
 - Broken <goodrand>
 - Broken post-increment and post-decrement of arint
@@ -357,6 +402,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.12.4 | 2420ca0 | Fixed known bugs (so many bugs)
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <goodrand>
 - Broken post-increment and post-decrement of arint
 - Some edge cases not properly handled
@@ -365,6 +411,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.12.5 | 3b65e16 | Overall cleanup #5; added splashes; fixed known bugs
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken post-increment and post-decrement of arint
 - Some edge cases not properly handled
 [+] Available assets...
@@ -372,6 +419,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.12.6 | ced7bf7 | Updated tests; fixed known bugs
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken post-increment and post-decrement of arint
 - Some edge cases not properly handled
 [+] Available assets...
@@ -379,6 +427,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.12.7 | 23b138f | Enhanced <hedgehog>
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken post-increment and post-decrement of arint
 - Some edge cases not properly handled
 [+] Available assets...
@@ -386,6 +435,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.12.8 | 1edb049 | Enhanced <exfmtio>; updated tests
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken post-increment and post-decrement of arint
 - Some edge cases not properly handled
 [+] Available assets...
@@ -393,6 +443,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.13.0 | 856e519 | Overall cleanup #6; refactored concepts
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken post-increment and post-decrement of arint
 - Some edge cases not properly handled
 [+] Available assets...
@@ -400,6 +451,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.13.1 | b0891a4 | Overall cleanup #7
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken post-increment and post-decrement of arint
 - Some edge cases not properly handled
 [+] Available assets...
@@ -407,6 +459,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.13.2 | 8914503 | Enhanced <hedgehog> and <fmtio>; added versions; fixed known bugs
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken post-increment and post-decrement of arint
 - Some edge cases not properly handled (also in <fmtio>)
 [+] Available assets...
@@ -414,6 +467,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.14.0 | 04022d0 | Refactored file structure; added documentation; changed some code
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken <hedgehog>
 - Broken post-increment and post-decrement of arint
 - Some edge cases not properly handled (also in <fmtio>)
@@ -422,6 +476,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.14.1 | 91d8e0d | Fixed a serious bug
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken post-increment and post-decrement of arint
 - Some edge cases not properly handled (also in <fmtio>)
 - A slight problem in versioning
@@ -430,6 +485,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.14.2 | 2b15bb9 | Enhanced <fmtio>
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken post-increment and post-decrement of arint
 - Some edge cases not properly handled (also in <fmtio>)
 - A slight problem in versioning
@@ -438,6 +494,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.14.3 | f56c140 | Enhanced <hedgehog> and <fmtio>; fixed known bugs
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken post-decrement of hedgehog_elemproxy
 - Some edge cases not properly handled (also in <fmtio>)
 - A slight problem in versioning
@@ -446,6 +503,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.14.4 | aaf05c4 | Slightly enhanced <hedgehog>
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken post-decrement of hedgehog_elemproxy
 - Some edge cases not properly handled (also in <fmtio>)
 - A slight problem in versioning
@@ -454,6 +512,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.15.0 | 025a1eb | Removed built-in thread safety; several enhancements; fixed known bugs
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken post-decrement of hedgehog_elemproxy
 - Some edge cases not properly handled in <fmtio>
 - A slight problem in versioning
@@ -462,6 +521,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.15.1 | 72ca059 | Enhanced <hedgehog> and <arithing>
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Broken post-decrement of hedgehog_elemproxy
 - Some edge cases not properly handled in <fmtio>
 - A slight problem in versioning
@@ -470,6 +530,7 @@ N/A | c26c7cb | Initial commit
 ===
 1.15.2 | d4fad25 | New module: <genev>
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Half-broken <genev>
 - Broken post-decrement of hedgehog_elemproxy
 - Some edge cases not properly handled in <fmtio>
@@ -479,46 +540,59 @@ N/A | c26c7cb | Initial commit
 ===
 1.15.3 | 8ce1647 | Completed documentaion [sic]; added some splashes; fixed known bugs
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Some edge cases not properly handled in <fmtio>
 [+] Available assets...
 - Tests, CMake, version history, documentation
 ===
 1.15.4 | a34f4da | Enhanced <genev>
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Some edge cases not properly handled in <fmtio>
 [+] Available assets...
 - Tests, CMake, version history, documentation
 ===
 1.16.0 | 6088182 | Refactored <genev>
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Some edge cases not properly handled in <fmtio>
 [+] Available assets...
 - Tests, CMake, version history, documentation
 ===
 1.16.1 | 4a1be5e | Some minor fixes
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Some edge cases not properly handled in <fmtio>
 [+] Available assets...
 - Tests, CMake, version history, documentation
 ===
 1.17.0 | 8312e05 | Enhanced and partially refactored <fmtio> (part 1)
-[v] Everything normal
+[o] Something's not doing well
+- A few incorrect escape sequences
 [+] Available assets...
 - Tests, CMake, version history, documentation
 [!] Note that minor versions 1.17.x are not guaranteed to be backwards compatible.
 ===
 1.17.1 | 40aa7ad | Renamed arreal to arrat; reformatted HISTORY.txt
-[v] Everything normal
+[o] Something's not doing well
+- A few incorrect escape sequences
 [+] Available assets...
 - Tests, CMake, version history, documentation
 ===
 1.17.2 | d83d9f4 | Partially refactored <fmtio> (part 2); const correctness
 [o] Something's not doing well
+- A few incorrect escape sequences
 - Test program of <arithing> fails to assert
 [+] Available assets...
 - Tests, CMake, version history, documentation
 ===
-1.17.3 | (HEAD!) | Refactored <goodmath>
+1.17.3 | 8a715a0 | Refactored <goodmath>
+[o] Something's not doing well
+- A few incorrect escape sequences
+[+] Available assets...
+- Tests, CMake, version history, documentation
+===
+1.17.4 | (HEAD!) | Added log-associative functions to <fmtio>
 [v] Everything normal
 [+] Available assets...
 - Tests, CMake, version history, documentation

@@ -4,7 +4,7 @@
 <small>Defined in `escseq_impl.h`</small>
 |Function|Description|
 |---|---|
-|`foreground_color`|changes the foreground color|
+|`foreground_color`|(returns an escape sequence that) changes the foreground color|
 |`background_color`|changes the background color|
 |`cursor_goto`|moves the cursor|
 |`cursor_up`|moves the cursor up|

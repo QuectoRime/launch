@@ -24,6 +24,8 @@ namespace leisure {
 		nullstream() : std::ostream(&buffer) {}
 	};
 
+	extern nullstream nullout;
+
 #if !defined(LAUNCH_NO_HEDGEHOG) && !defined(LAUNCH_NO_FMTIO)
 	template <launch::readable T>
 	bool fmtin_deduce_process(launch::hedgehog& cont, const std::string& str, std::ios_base::fmtflags in_flags) {
@@ -42,7 +44,7 @@ namespace leisure {
 	bool fmtin_deduce_process<char>(launch::hedgehog& cont, const std::string& str, std::ios_base::fmtflags in_flags);
 
 	template <launch::readable... Ts>
-	void fmtin_deduce_single(launch::hedgehog& cont, std::istream& in = std::cin) {
+	void fmtin_deduce_single(launch::hedgehog& cont, std::istream& in = launch::default_in) {
 		bool last_state = false;
 		std::string str;
 		in >> str;
@@ -53,14 +55,12 @@ namespace leisure {
 	}
 
 	template <launch::readable... Ts>
-	void fmtin_deduce(launch::hedgehog& cont, size_t count = 1, std::istream& in = std::cin) {
+	void fmtin_deduce(launch::hedgehog& cont, size_t count = 1, std::istream& in = launch::default_in) {
 		for (size_t i = 0; i < count; ++i) {
 			fmtin_deduce_single<Ts...>(cont, in);
 		}
 	}
 
-	void fmtin_deduce_auto(launch::hedgehog& cont, size_t count = 1, std::istream& in = std::cin);
+	void fmtin_deduce_auto(launch::hedgehog& cont, size_t count = 1, std::istream& in = launch::default_in);
 #endif
-
-	extern nullstream nullout;
 }

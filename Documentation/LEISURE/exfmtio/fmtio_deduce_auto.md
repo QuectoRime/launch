@@ -1,7 +1,7 @@
 # `fmtin_deduce_auto`
 <small>Defined in `exfmtio_impl.h`</small>
 
-## `void fmtin_deduce_auto(launch::hedgehog& hh, size_t count = 1, std::istream& in = std::cin);`
+## `void fmtin_deduce_auto(launch::hedgehog& hh, size_t count = 1, std::istream& in = launch::default_in);`
 Calls `fmtin_deduce<int, long long, unsigned long long, double, char, bool>()`.
 
 ### Parameters

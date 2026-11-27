@@ -1,6 +1,7 @@
 #pragma once
 
 #include <any>
+#include <chrono>
 #include <functional>
 #include <iostream>
 #include <memory>
@@ -60,6 +61,15 @@ namespace launch {
 	using output_reg_t = std::unordered_map<std::type_index, output_func_t>;
 	using input_reg_t = std::unordered_map<std::type_index, input_func_t>;
 	using oper_reg_t = std::unordered_map<hedgehog_opersign, oper_func_t>;
+
+	enum class extra_registries : unsigned char {
+		basic         = 0b00000001,
+		escseq_extra  = 0b00000010,
+		leisure_extra = 0b10000000
+	};
+
+	extra_registries operator|(extra_registries lhs, extra_registries rhs);
+	extra_registries operator&(extra_registries lhs, extra_registries rhs);
 
 	class hedgehog_registry {
 	private:
@@ -267,7 +277,7 @@ namespace launch {
 			}
 		}
 
-		explicit hedgehog_registry(bool default_regs = false);
+		explicit hedgehog_registry(extra_registries extras = extra_registries::basic);
 
 		output_reg_t::const_iterator output_func_it(std::type_index key) const;
 

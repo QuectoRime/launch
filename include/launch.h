@@ -3,7 +3,7 @@
 #include <cstddef>
 
 #define MACRO_MAJOR 17
-#define MACRO_MINOR 3
+#define MACRO_MINOR 4
 #define _STRINGIFY(num) #num
 #define STRINGIFY(num) _STRINGIFY(num)
 

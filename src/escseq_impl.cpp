@@ -1,5 +1,11 @@
 #include "../include/escseq_impl.h"
 
+namespace std {
+	string to_string(::launch::escseq_manip manip) {
+		return manip.seq;
+	}
+}
+
 namespace launch {
 	std::ostream& operator<<(std::ostream& out, const escseq_manip& manip) {
 		return out << manip.seq;

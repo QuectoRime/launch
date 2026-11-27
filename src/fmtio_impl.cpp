@@ -3,22 +3,25 @@
 #include "../include/fmtio_impl.h"
 
 namespace launch {
+	std::reference_wrapper<std::ostream> default_out = std::cout;
+
 	void fmtout_raw(const std::string& fmt, std::ostream& out) {
 		out << fmt;
 	}
+
+	std::reference_wrapper<std::istream> default_in = std::cin;
 
 	void fmtin_line(std::string& str, std::istream& in) {
 		std::getline(in >> std::ws, str);
 	}
 
 #if !defined(LAUNCH_NO_HEDGEHOG)
-	void fmtout(const std::string& fmt, const hedgehog& cont, std::ostream& out) {
+	std::string fmtstr(const std::string& fmt, const hedgehog& cont, std::ios_base::fmtflags flags) {
 		if (fmt.find_first_of("{}[]|") == std::string::npos) {
-			out << fmt;
-			return;
+			return fmt;
 		}
 		std::stringstream ss;
-		ss.flags(out.flags());
+		ss.flags(flags);
 		const size_t fmt_length = fmt.length();
 		const size_t cont_size = cont.size();
 		bool manual_indexing = false;
@@ -28,7 +31,7 @@ namespace launch {
 			switch (fmt[i]) {
 			case '{':
 				if (i + 1 == fmt_length) {
-					throw std::format_error("fmtout: unmatched { at index " + std::to_string(i));
+					throw std::format_error("fmtstr: unmatched { at index " + std::to_string(i));
 				}
 				if (fmt[i + 1] == '{') {
 					++i;
@@ -40,7 +43,7 @@ namespace launch {
 					size_t index;
 					if (fmt[i] == '}') {
 						if (manual_indexing) {
-							throw std::format_error("fmtout: unexpected } at index " + std::to_string(i));
+							throw std::format_error("fmtstr: unexpected } at index " + std::to_string(i));
 						}
 						auto_indexing = true;
 						index = curr_index++;
@@ -48,7 +51,7 @@ namespace launch {
 					else {
 						if (auto_indexing) {
 							throw std::format_error(
-								std::string("fmtout: expected } but got ") +
+								std::string("fmtstr: expected } but got ") +
 								fmt[i] +
 								" at index " +
 								std::to_string(i)
@@ -58,11 +61,11 @@ namespace launch {
 						std::string index_str;
 						for (; fmt[i] != '}'; ++i) {
 							if (i + 1 == fmt_length) {
-								throw std::format_error("fmtout: unmatched { at index " + std::to_string(i));
+								throw std::format_error("fmtstr: unmatched { at index " + std::to_string(i));
 							}
 							if (fmt[i] < '0' || fmt[i] > '9') {
 								throw std::format_error(
-									std::string("fmtout: expected a digit but got ") +
+									std::string("fmtstr: expected a digit but got ") +
 									fmt[i] +
 									" at index " +
 									std::to_string(i)
@@ -74,7 +77,7 @@ namespace launch {
 					}
 					if (index >= cont_size) {
 						throw std::format_error(
-							"fmtout: index (which is " +
+							"fmtstr: index (which is " +
 							std::to_string(index) +
 							") >= cont.size() (which is " +
 							std::to_string(cont_size) +
@@ -90,10 +93,10 @@ namespace launch {
 					ss << '}';
 					break;
 				}
-				throw std::format_error("fmtout: unmatched } at index " + std::to_string(i));
+				throw std::format_error("fmtstr: unmatched } at index " + std::to_string(i));
 			case '[':
 				if (i + 1 == fmt_length) {
-					throw std::format_error("fmtout: unmatched [ at index " + std::to_string(i));
+					throw std::format_error("fmtstr: unmatched [ at index " + std::to_string(i));
 				}
 				if (fmt[i + 1] == '[') {
 					++i;
@@ -105,12 +108,12 @@ namespace launch {
 					std::string sep;
 					for (; fmt[i] != ']' || i + 1 != fmt_length && fmt[i] == ']' && fmt[i + 1] == ']'; ++i) {
 						if (i + 1 == fmt_length) {
-							throw std::format_error("fmtout: unmatched [ at index " + std::to_string(i));
+							throw std::format_error("fmtstr: unmatched [ at index " + std::to_string(i));
 						}
 						switch (fmt[i]) {
 						case '[':
 							if (fmt[i + 1] != '[') {
-								throw std::format_error("fmtout: unexpected [ at index " + std::to_string(i));
+								throw std::format_error("fmtstr: unexpected [ at index " + std::to_string(i));
 							}
 							++i;
 							sep += '[';
@@ -123,14 +126,14 @@ namespace launch {
 							break;
 						case '{':
 							if (fmt[i + 1] != '{') {
-								throw std::format_error("fmtout: unexpected { at index " + std::to_string(i));
+								throw std::format_error("fmtstr: unexpected { at index " + std::to_string(i));
 							}
 							++i;
 							sep += '{';
 							break;
 						case '}':
 							if (fmt[i + 1] != '}') {
-								throw std::format_error("fmtout: unexpected } at index " + std::to_string(i));
+								throw std::format_error("fmtstr: unexpected } at index " + std::to_string(i));
 							}
 							++i;
 							sep += '}';
@@ -159,7 +162,7 @@ namespace launch {
 					++i;
 					break;
 				}
-				throw std::format_error("fmtout: unmatched ] at index " + std::to_string(i));
+				throw std::format_error("fmtstr: unmatched ] at index " + std::to_string(i));
 			case '|':
 				if (i + 1 != fmt_length && fmt[i + 1] == '|') {
 					++i;
@@ -170,7 +173,11 @@ namespace launch {
 				ss << fmt[i];
 			}
 		}
-		out << ss.rdbuf();
+		return ss.str();
+	}
+
+	void fmtout(const std::string& fmt, const hedgehog& cont, std::ostream& out) {
+		out << fmtstr(fmt, cont, out.flags());
 	}
 
 	void fmtin(const std::string& fmt, const hedgehog& cont, std::istream& in) {
@@ -373,5 +380,80 @@ namespace launch {
 			}
 		}
 	}
+
+	const std::unordered_map<log_level, std::string> level_to_str_plain = {
+		{ log_level::trace, "TRACE" },
+		{ log_level::debug, "DEBUG" },
+		{ log_level::info,  "INFO"  },
+		{ log_level::warn,  "WARN"  },
+		{ log_level::error, "ERROR" },
+		{ log_level::fatal, "FATAL" }
+	};
+
+	std::reference_wrapper<std::ostream> default_log_plain = std::clog;
+
+	void fmtlog_impl(
+		const std::string& fmt, log_level level, const hedgehog& cont, std::ostream& log,
+		const std::unordered_map <log_level, std::string>& level_to_str
+	) {
+		const std::unordered_map<log_level, std::string>::const_iterator level_it = level_to_str.find(level);
+		if (level_it == level_to_str.end()) {
+			throw std::runtime_error(
+				"fmtlog_impl: invalid log level (" +
+				std::to_string(static_cast<std::underlying_type_t<log_level>>(level)) +
+				")"
+			);
+		}
+		const std::chrono::hh_mm_ss hms(std::chrono::duration_cast<std::chrono::milliseconds>(
+			std::chrono::zoned_time(std::chrono::current_zone(), std::chrono::system_clock::now())
+			.get_local_time().time_since_epoch() % std::chrono::days(1)
+		));
+		fmtout("[[{}]] [[{}]] ", { hms, level_it->second }, log);
+		fmtout(fmt, cont, log);
+	}
+
+	void fmtlog_plain(const std::string& fmt, log_level level, const hedgehog& cont, std::ostream& log) {
+		fmtlog_impl(fmt, level, cont, log, level_to_str_plain);
+	}
+
+#if !defined(LAUNCH_NO_ESCSEQ)
+	const std::unordered_map<log_level, std::string> level_to_str_rich = {
+		{
+			log_level::trace,
+			std::to_string(foreground_color(0xA9, 0xA9, 0xA9)) + "TRACE" + std::to_string(reset_foreground)
+		},
+		{
+			log_level::debug,
+			std::to_string(foreground_color(0xA9, 0xA9, 0xA9)) + "DEBUG" + std::to_string(reset_foreground)
+		},
+		{
+			log_level::info,
+			std::to_string(foreground_color(0x00, 0xBF, 0xFF)) + "INFO"  + std::to_string(reset_foreground)
+		},
+		{
+			log_level::warn,
+			std::to_string(foreground_color(0xFF, 0xD7, 0x00)) + "WARN"  + std::to_string(reset_foreground)
+		},
+		{
+			log_level::error,
+			std::to_string(foreground_color(0xFF, 0x00, 0x00)) + "ERROR" + std::to_string(reset_foreground)
+		},
+		{
+			log_level::fatal,
+			std::to_string(foreground_color(0xB2, 0x22, 0x22)) + "FATAL" + std::to_string(reset_foreground)
+		}
+	};
+
+	std::reference_wrapper<std::ostream> default_log_rich = std::clog;
+
+	void fmtlog_rich(const std::string& fmt, log_level level, const hedgehog& cont, std::ostream& log) {
+		fmtlog_impl(fmt, level, cont, log, level_to_str_rich);
+	}
+
+	void fmtlog_both(const std::string& fmt, log_level level, const hedgehog& cont, std::ostream& log_plain, std::ostream& log_rich) {
+		fmtlog_plain(fmt, level, cont, log_plain);
+		fmtlog_rich(fmt, level, cont, log_rich);
+	}
+#endif
 #endif
 }

@@ -7,6 +7,8 @@ namespace leisure {
 		return c;
 	}
 
+	nullstream nullout;
+
 #if !defined(LAUNCH_NO_HEDGEHOG)
 	template <>
 	bool fmtin_deduce_process<char>(launch::hedgehog& cont, const std::string& str, std::ios_base::fmtflags in_flags) {
@@ -21,6 +23,4 @@ namespace leisure {
 		fmtin_deduce<int, long long, unsigned long long, double, char, bool>(cont, count, in);
 	}
 #endif
-
-	nullstream nullout;
 }

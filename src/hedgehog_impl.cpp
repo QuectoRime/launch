@@ -19,8 +19,22 @@ namespace launch {
 		oper_reg[key] = func;
 	}
 
-	hedgehog_registry::hedgehog_registry(bool default_regs) {
-		if (default_regs) {
+	extra_registries operator|(extra_registries lhs, extra_registries rhs) {
+		return static_cast<extra_registries>(
+			static_cast<std::underlying_type_t<extra_registries>>(lhs) |
+			static_cast<std::underlying_type_t<extra_registries>>(rhs)
+		);
+	}
+
+	extra_registries operator&(extra_registries lhs, extra_registries rhs) {
+		return static_cast<extra_registries>(
+			static_cast<std::underlying_type_t<extra_registries>>(lhs) &
+			static_cast<std::underlying_type_t<extra_registries>>(rhs)
+		);
+	}
+
+	hedgehog_registry::hedgehog_registry(extra_registries extras) {
+		if (static_cast<bool>(extras & extra_registries::basic)) {
 			regtype_helper<
 				signed char, short, int, long long,
 				unsigned char, unsigned short, unsigned int, unsigned long long,
@@ -35,13 +49,14 @@ namespace launch {
 				bool, char,
 				std::string
 			>();
-#if !defined(LAUNCH_NO_ESCSEQ)
+			regtype_helper<std::chrono::year_month_day, std::chrono::hh_mm_ss<std::chrono::milliseconds>>();
+		}
+		if (static_cast<bool>(extras & extra_registries::escseq_extra)) {
 			regtype_helper<escseq_manip, style_manip, reset_endl>();
-#endif
-#if defined(LAUNCH_EXPERIMENTAL)
+		}
+		if (static_cast<bool>(extras & extra_registries::leisure_extra)) {
 			regtype_helper<leisure::arint, leisure::arrat, leisure::genev>();
 			regtype_input_helper<leisure::arint, leisure::arrat, leisure::genev>();
-#endif
 		}
 	}
 
@@ -69,7 +84,15 @@ namespace launch {
 		return oper_reg.end();
 	}
 
-	hedgehog_registry common_hreg(true);
+	hedgehog_registry common_hreg(
+		extra_registries::basic
+#if !defined(LAUNCH_NO_ESCSEQ)
+		| extra_registries::escseq_extra
+#endif
+#if defined(LAUNCH_EXPERIMENTAL)
+		| extra_registries::leisure_extra
+#endif
+	);
 
 	hedgehog_elemproxy& hedgehog_elemproxy::operator+=(const hedgehog_elemproxy& other) {
 		const std::any& other_value = other.value_;

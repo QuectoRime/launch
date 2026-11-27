@@ -1,7 +1,7 @@
 # `fmtout_raw`
 <small>Defined in `fmtio_impl.h`</small>
 
-## `void fmtout_raw(const std::string& fmt, std::ostream& out = std::cout)`
+## `void fmtout_raw(const std::string& fmt, std::ostream& out = default_out)`
 Writes `fmt` to `out`.
 
 ### Parameters

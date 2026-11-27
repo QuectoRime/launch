@@ -1,7 +1,7 @@
 # `fmtin`
 <small>Defined in `fmtio_impl.h`</small>
 
-## `void fmtin(const std::string& fmt, const hedgehog& cont, std::istream& in = std::cin);`
+## `void fmtin(const std::string& fmt, const hedgehog& cont, std::istream& in = default_in);`
 Reads elements from `in` according to the format string `fmt`, and puts them into references stored in `cont`.
 
 ### Parameters
@@ -38,7 +38,7 @@ An element must not appear twice in the format string. Implicit appearances in b
 
 ---
 
-## `template <readable T> void fmtin(T& x, std::istream& in = std::cin)`
+## `template <readable T> void fmtin(T& x, std::istream& in = default_in)`
 Reads one variable with type `T` from `in` and puts it into `x`.  
 The program is ill-formed if `readable<T>` is `false`.
 

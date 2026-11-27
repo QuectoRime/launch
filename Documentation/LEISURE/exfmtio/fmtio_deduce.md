@@ -1,7 +1,7 @@
 # `fmtin_deduce`
 <small>Defined in `exfmtio_impl.h`</small>
 
-## `template <readable... Ts> void fmtin_deduce(launch::hedgehog& hh, size_t count = 1, std::istream& in = std::cin);`
+## `template <readable... Ts> void fmtin_deduce(launch::hedgehog& hh, size_t count = 1, std::istream& in = launch::default_in);`
 Reads `count` elements from `in` and puts them into `hh`; types of the elements will be deduced automatically.  
 The program is ill-formed if any of `Ts...` does not satisfy the concept `readable`.
 
@@ -19,7 +19,7 @@ The program is ill-formed if any of `Ts...` does not satisfy the concept `readab
 ### Complexity
 Quadratic.
 
-### Helper function
+### Helper functions
 |Function|Description|
 |---|---|
 |`fmtin_deduce_process`|tries to deduce the type as `T`|
